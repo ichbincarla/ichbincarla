@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INTRASPECT - Neural Reconditioning System</title>
+    <meta name="description" content="Real-time emotional regulation system using the 90-second rule for nervous system mastery">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">INTRASPECT</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn active" data-section="home">Home</button>
+                <button class="nav-btn" data-section="meditations">Meditations</button>
+                <button class="nav-btn" data-section="patterns">Patterns</button>
+                <button class="nav-btn" data-section="ritual">Daily Ritual</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Home Section -->
+            <section id="home" class="section active">
+                <div class="hero">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">Neural Reconditioning</span>
+                        <br>for Emotional Sovereignty
+                    </h1>
+                    <p class="hero-subtitle">
+                        You are not trying to feel better. You are learning to become structurally aligned 
+                        with the truth of who you already are beneath conditioning.
+                    </p>
+                </div>
+
+                <!-- Emergency Trigger Button -->
+                <div class="emergency-container">
+                    <button id="triggerBtn" class="emergency-btn">
+                        <span class="pulse-ring"></span>
+                        <span class="btn-content">
+                            <span class="btn-icon">⚡</span>
+                            <span class="btn-text">I'm Triggered</span>
+                        </span>
+                    </button>
+                    <p class="emergency-hint">Click when you're emotionally activated</p>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <span class="stat-value" id="totalStays">0</span>
+                        <span class="stat-label">Extinction Reps</span>
+                    </div>
+                    <div class="stat-card glass">
+                        <span class="stat-value" id="currentStreak">0</span>
+                        <span class="stat-label">Day Streak</span>
+                    </div>
+                    <div class="stat-card glass">
+                        <span class="stat-value" id="avgDuration">0s</span>
+                        <span class="stat-label">Avg Stay Time</span>
+                    </div>
+                </div>
+
+                <!-- Core Mantras -->
+                <div class="mantras-section glass">
+                    <h3 class="section-title">Core Truth</h3>
+                    <div class="mantra-carousel" id="mantraCarousel">
+                        <blockquote class="mantra active">
+                            "Emotions are visitors. They stay for 90 seconds. Everything after that is a story you're telling yourself."
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 90-Second Protocol Modal -->
+            <div id="protocolModal" class="modal">
+                <div class="modal-content glass">
+                    <div class="protocol-header">
+                        <h2 class="protocol-title">90-Second Protocol</h2>
+                        <div class="timer-display">
+                            <div class="timer-ring">
+                                <svg viewBox="0 0 120 120">
+                                    <circle class="timer-track" cx="60" cy="60" r="54"/>
+                                    <circle class="timer-progress" cx="60" cy="60" r="54" id="timerProgress"/>
+                                </svg>
+                                <span class="timer-value" id="timerValue">90</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="phase-indicator">
+                        <span class="phase-dot active" data-phase="catch"></span>
+                        <span class="phase-dot" data-phase="contain"></span>
+                        <span class="phase-dot" data-phase="stay"></span>
+                        <span class="phase-dot" data-phase="complete"></span>
+                    </div>
+
+                    <div class="protocol-content">
+                        <div class="phase-name" id="phaseName">CATCH</div>
+                        <div class="guidance-text" id="guidanceText">
+                            You have 90 seconds. The chemicals in your body have a lifespan — they will pass if you let them. 
+                            Your only job right now is to not add fuel. Let's ride this wave together.
+                        </div>
+
+                        <div class="body-map-container" id="bodyMapContainer">
+                            <h4>Where do you feel it?</h4>
+                            <div class="body-map">
+                                <svg viewBox="0 0 200 400" class="body-silhouette">
+                                    <ellipse class="body-part" data-area="head" cx="100" cy="35" rx="30" ry="35"/>
+                                    <ellipse class="body-part" data-area="throat" cx="100" cy="85" rx="15" ry="15"/>
+                                    <ellipse class="body-part" data-area="chest" cx="100" cy="130" rx="45" ry="35"/>
+                                    <ellipse class="body-part" data-area="solar-plexus" cx="100" cy="180" rx="35" ry="25"/>
+                                    <ellipse class="body-part" data-area="belly" cx="100" cy="220" rx="40" ry="30"/>
+                                    <ellipse class="body-part" data-area="pelvis" cx="100" cy="270" rx="45" ry="30"/>
+                                    <ellipse class="body-part" data-area="left-arm" cx="35" cy="160" rx="15" ry="60"/>
+                                    <ellipse class="body-part" data-area="right-arm" cx="165" cy="160" rx="15" ry="60"/>
+                                    <ellipse class="body-part" data-area="left-leg" cx="70" cy="350" rx="20" ry="60"/>
+                                    <ellipse class="body-part" data-area="right-leg" cx="130" cy="350" rx="20" ry="60"/>
+                                </svg>
+                            </div>
+                            <div class="selected-area" id="selectedArea">Tap on your body where you feel the sensation</div>
+                        </div>
+
+                        <div class="sensation-options hidden" id="sensationOptions">
+                            <h4>What quality is the sensation?</h4>
+                            <div class="sensation-grid">
+                                <button class="sensation-btn" data-sensation="heat">🔥 Heat / Burning</button>
+                                <button class="sensation-btn" data-sensation="tightness">💫 Tightness</button>
+                                <button class="sensation-btn" data-sensation="pressure">⬇️ Pressure</button>
+                                <button class="sensation-btn" data-sensation="trembling">〰️ Trembling</button>
+                                <button class="sensation-btn" data-sensation="nausea">🌀 Nausea</button>
+                                <button class="sensation-btn" data-sensation="numbness">❄️ Numbness</button>
+                                <button class="sensation-btn" data-sensation="electric">⚡ Electric</button>
+                                <button class="sensation-btn" data-sensation="cold">🧊 Cold</button>
+                            </div>
+                        </div>
+
+                        <div class="intervention-tools hidden" id="interventionTools">
+                            <h4>Somatic Tools</h4>
+                            <div class="tools-grid">
+                                <button class="tool-btn" data-tool="sigh">
+                                    <span class="tool-icon">🌬️</span>
+                                    <span>Physiological Sigh</span>
+                                </button>
+                                <button class="tool-btn" data-tool="tap">
+                                    <span class="tool-icon">👐</span>
+                                    <span>Bilateral Tapping</span>
+                                </button>
+                                <button class="tool-btn" data-tool="ground">
+                                    <span class="tool-icon">🦶</span>
+                                    <span>Grounding</span>
+                                </button>
+                                <button class="tool-btn" data-tool="cold">
+                                    <span class="tool-icon">💧</span>
+                                    <span>Cold Water</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="protocol-actions">
+                        <button class="action-btn secondary" id="cancelProtocol">Exit</button>
+                        <button class="action-btn primary" id="startTimer">Begin 90 Seconds</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool Instruction Modal -->
+            <div id="toolModal" class="modal">
+                <div class="modal-content glass tool-modal">
+                    <h3 id="toolTitle">Instruction</h3>
+                    <div class="tool-instruction" id="toolInstruction"></div>
+                    <button class="action-btn primary" id="closeToolModal">Got It</button>
+                </div>
+            </div>
+
+            <!-- Post-Protocol Decode Modal -->
+            <div id="decodeModal" class="modal">
+                <div class="modal-content glass">
+                    <h2 class="decode-title">🎯 You Did It</h2>
+                    <p class="decode-subtitle">
+                        The wave has passed. Your prefrontal cortex is back online. Now we can look at what happened.
+                    </p>
+                    
+                    <div class="decode-questions">
+                        <div class="decode-question">
+                            <label>What part of you just got activated? How old does it feel?</label>
+                            <textarea id="decodeAge" placeholder="e.g., The scared 6-year-old who..."></textarea>
+                        </div>
+                        <div class="decode-question">
+                            <label>What would someone who felt fundamentally safe do right now?</label>
+                            <textarea id="decodeSafe" placeholder="What's the regulated response option?"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="completion-ritual">
+                        <p>🤚 Place your hand on your chest</p>
+                        <p class="affirmation">"I am safe. This feeling is not the truth about my life."</p>
+                    </div>
+
+                    <div class="protocol-actions">
+                        <button class="action-btn secondary" id="skipDecode">Skip</button>
+                        <button class="action-btn primary" id="saveDecode">Save & Complete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meditations Section -->
+            <section id="meditations" class="section">
+                <h2 class="section-header">Guided Meditations</h2>
+                <p class="section-desc">State-matched interventions for nervous system reconditioning</p>
+                
+                <div class="meditation-grid">
+                    <div class="meditation-card glass" data-meditation="emergency">
+                        <div class="med-icon">🔴</div>
+                        <h3>Emergency Discharge</h3>
+                        <span class="med-duration">3 min</span>
+                        <p>Actively triggered, need immediate intervention</p>
+                    </div>
+                    <div class="meditation-card glass" data-meditation="abandonment">
+                        <div class="med-icon">💔</div>
+                        <h3>Abandonment Spiral</h3>
+                        <span class="med-duration">7 min</span>
+                        <p>Feeling alone, unseen, unloved</p>
+                    </div>
+                    <div class="meditation-card glass" data-meditation="shame">
+                        <div class="med-icon">🌑</div>
+                        <h3>Shame Collapse</h3>
+                        <span class="med-duration">5 min</span>
+                        <p>Overwhelmed by shame, feeling defective</p>
+                    </div>
+                    <div class="meditation-card glass" data-meditation="hypervigilant">
+                        <div class="med-icon">👁️</div>
+                        <h3>Hypervigilant State</h3>
+                        <span class="med-duration">10 min</span>
+                        <p>Can't relax, scanning for danger</p>
+                    </div>
+                    <div class="meditation-card glass" data-meditation="dissociated">
+                        <div class="med-icon">🌫️</div>
+                        <h3>Dissociated/Numb</h3>
+                        <span class="med-duration">6 min</span>
+                        <p>Disconnected, foggy, not in body</p>
+                    </div>
+                    <div class="meditation-card glass" data-meditation="grief">
+                        <div class="med-icon">🌧️</div>
+                        <h3>Post-Rupture Grief</h3>
+                        <span class="med-duration">12 min</span>
+                        <p>After loss, ending, relationship rupture</p>
+                    </div>
+                    <div class="meditation-card glass" data-meditation="somatic">
+                        <div class="med-icon">🌙</div>
+                        <h3>Night Activation</h3>
+                        <span class="med-duration">8 min</span>
+                        <p>Body symptoms, can't sleep</p>
+                    </div>
+                    <div class="meditation-card glass" data-meditation="sleep">
+                        <div class="med-icon">✨</div>
+                        <h3>Pre-Sleep Reset</h3>
+                        <span class="med-duration">10 min</span>
+                        <p>End of day nervous system completion</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Meditation Player Modal -->
+            <div id="meditationModal" class="modal">
+                <div class="modal-content glass meditation-player">
+                    <div class="meditation-header">
+                        <span class="med-category" id="medCategory">Emergency</span>
+                        <h2 id="medTitle">Emergency Discharge</h2>
+                        <span class="med-time" id="medTime">3 minutes</span>
+                    </div>
+                    <div class="meditation-script" id="meditationScript">
+                        <!-- Script content will be loaded here -->
+                    </div>
+                    <div class="meditation-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="medProgress"></div>
+                        </div>
+                        <span class="progress-time" id="medProgressTime">0:00 / 3:00</span>
+                    </div>
+                    <div class="meditation-controls">
+                        <button class="action-btn secondary" id="closeMeditation">Close</button>
+                        <button class="action-btn primary" id="playMeditation">
+                            <span id="playIcon">▶</span> Start
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Patterns Section -->
+            <section id="patterns" class="section">
+                <h2 class="section-header">Pattern Tracker</h2>
+                <p class="section-desc">Your extinction learning journey</p>
+
+                <div class="pattern-summary glass">
+                    <div class="summary-stat">
+                        <span class="summary-value" id="weeklyTriggers">0</span>
+                        <span class="summary-label">Triggers This Week</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="summary-value" id="successRate">0%</span>
+                        <span class="summary-label">Stay Success Rate</span>
+                    </div>
+                    <div class="summary-stat">
+                        <span class="summary-value" id="topTrigger">—</span>
+                        <span class="summary-label">Top Trigger Theme</span>
+                    </div>
+                </div>
+
+                <div class="equation-card glass">
+                    <h3>The INTRASPECT Equation</h3>
+                    <div class="equation">
+                        <code>TRIGGER + 90 SECONDS OF STAYING + NO OLD RESPONSE = 1 EXTINCTION REP</code>
+                        <code>50 REPS = MEASURABLE WEAKENING</code>
+                        <code>200+ REPS = PATTERN LOSES AUTOMATIC GRIP</code>
+                    </div>
+                </div>
+
+                <div class="pattern-log">
+                    <h3>Recent Episodes</h3>
+                    <div class="log-list" id="patternLog">
+                        <p class="empty-state">No patterns logged yet. Use the 90-second protocol to start tracking.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Daily Ritual Section -->
+            <section id="ritual" class="section">
+                <h2 class="section-header">Daily Ritual</h2>
+                <p class="section-desc">3-minute non-negotiable nervous system maintenance</p>
+
+                <div class="ritual-container glass">
+                    <div class="ritual-timer">
+                        <span id="ritualTime">3:00</span>
+                    </div>
+
+                    <div class="ritual-steps">
+                        <div class="ritual-step active" data-step="1">
+                            <div class="step-header">
+                                <span class="step-num">1</span>
+                                <span class="step-title">Body Scan + Naming</span>
+                                <span class="step-time">1:00</span>
+                            </div>
+                            <div class="step-content">
+                                <p>Close your eyes. Scan your body from head to feet. Where are you holding tension?</p>
+                                <p>What's the primary emotion today? Name it without judgment.</p>
+                                <select id="ritualEmotion" class="ritual-select">
+                                    <option value="">Select primary emotion...</option>
+                                    <option value="anxious">Anxious / Worried</option>
+                                    <option value="angry">Angry / Frustrated</option>
+                                    <option value="sad">Sad / Heavy</option>
+                                    <option value="numb">Numb / Disconnected</option>
+                                    <option value="calm">Calm / Regulated</option>
+                                    <option value="hopeful">Hopeful / Light</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="ritual-step" data-step="2">
+                            <div class="step-header">
+                                <span class="step-num">2</span>
+                                <span class="step-title">State Check + Breath</span>
+                                <span class="step-time">1:00</span>
+                            </div>
+                            <div class="step-content">
+                                <p>Are you in fight, flight, freeze, or regulation right now? Just notice.</p>
+                                <div class="state-selector">
+                                    <button class="state-btn" data-state="fight">⚔️ Fight</button>
+                                    <button class="state-btn" data-state="flight">🏃 Flight</button>
+                                    <button class="state-btn" data-state="freeze">🧊 Freeze</button>
+                                    <button class="state-btn" data-state="regulated">✨ Regulated</button>
+                                </div>
+                                <p class="breath-guide">Now: inhale for 4, hold for 4, exhale for 8. One complete cycle.</p>
+                            </div>
+                        </div>
+
+                        <div class="ritual-step" data-step="3">
+                            <div class="step-header">
+                                <span class="step-num">3</span>
+                                <span class="step-title">Intention + Anchor</span>
+                                <span class="step-time">1:00</span>
+                            </div>
+                            <div class="step-content">
+                                <p>Today, when you get triggered, what is ONE micro-action you'll take instead of the old pattern?</p>
+                                <input type="text" id="ritualIntention" class="ritual-input" placeholder="e.g., Take 3 breaths before responding...">
+                                <div class="anchor">
+                                    <p>🤚 Hand on heart:</p>
+                                    <p class="affirmation">"I am safe in this body. I am learning. I don't have to be perfect — I just have to stay."</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ritual-actions">
+                        <button class="action-btn primary" id="startRitual">Begin Ritual</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">
+                You are not the wound. You are the one healing it.
+            </p>
+        </footer>
+    </div>
+
+    <script src="meditations.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
